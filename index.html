@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Rose Day ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      animation: glow 2s infinite alternate;
+      z-index: 2;
+    }
+
+    h2 {
+      color: #fff;
+      margin-top: 10px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff4d6d;
+      }
+      to {
+        text-shadow: 0 0 30px #ff1e56;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fall {
+      position: absolute;
+      top: -10px;
+      font-size: 26px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255,77,109,0.6);
+      z-index: 2;
+    }
+
+    button:hover {
+      background: #ff1e56;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #fff;
+      animation: fadeIn 2s ease-in-out;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✨ MAIN MESSAGE -->
+  <h1>Happy Rose Day 🌹</h1>
+  <h2>Subbu💖</h2>
+
+  <!-- 💌 Surprise Button -->
+  <button onclick="showMessage()">Click Me 💌</button>
+
+  <div class="message" id="msg">
+    You make every day feel special 🌸<br>
+    This rose is just a small symbol of how much you mean to me ❤️
+  </div>
+
+  <!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+  <script>
+  const music = document.getElementById("bgMusic");
+
+  function createFall() {
+    const el = document.createElement("div");
+    el.className = "fall";
+    el.innerHTML = Math.random() > 0.5 ? "💖" : "🌹";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(el);
+
+    setTimeout(() => {
+      el.remove();
+    }, 7000);
+  }
+
+  setInterval(createFall, 300);
+
+  function showMessage() {
+    document.getElementById("msg").style.display = "block";
+    music.play(); // 🎵 MUSIC STARTS HERE
+  }
+</script>
+
+
+</body>
+</html>
